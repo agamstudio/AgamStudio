@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini games | Agam Studio</title>
+    <meta name="description" content="Small browser games by Agam Studio: tic-tac-toe, snake, memory, and more." />
+    <link rel="icon" type="image/png" href="./site/agam-studio-logo.png" />
+    <link rel="stylesheet" href="./site/main.css" />
+    <link rel="stylesheet" href="./site/games.css" />
+  </head>
+  <body class="min-h-screen text-white overflow-x-hidden">
+    <div class="space-background" aria-hidden="true"></div>
+    <canvas
+      id="games-stars"
+      class="pointer-events-none fixed left-0 top-0 z-0 h-full w-full"
+      aria-hidden="true"
+    ></canvas>
+
+    <div
+      id="cursor-dot"
+      class="pointer-events-none fixed left-0 top-0 z-[100] h-3 w-3 rounded-full bg-brand-500 mix-blend-difference transition-transform duration-100 ease-out"
+      style="transform: translate(-9999px, -9999px)"
+    ></div>
+    <div
+      id="cursor-ring"
+      class="pointer-events-none fixed left-0 top-0 z-[99] h-8 w-8 rounded-full border border-brand-500 opacity-50 transition-transform duration-300 ease-out"
+      style="transform: translate(-9999px, -9999px)"
+    ></div>
+
+    <div
+      id="scroll-bar-top"
+      class="fixed left-0 top-0 z-[100] h-[3px] w-full origin-left bg-brand-500"
+      style="transform-origin: left center; transform: scaleX(0)"
+    ></div>
+    <div
+      class="pointer-events-none fixed bottom-24 right-6 top-28 z-[90] hidden w-[3px] rounded-full bg-white/10 md:block"
+    >
+      <div
+        id="scroll-bar-side"
+        class="absolute left-0 top-0 w-full rounded-full bg-brand-500 transition-[height] duration-150 ease-out"
+        style="height: 0%"
+      ></div>
+    </div>
+
+    <nav class="fixed top-0 z-50 w-full" aria-label="Main">
+      <div class="absolute inset-0 h-20 border-b border-white/5 bg-bg-main/50 backdrop-blur-md"></div>
+      <div class="relative z-50 mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+        <a
+          href="./index.html#home"
+          class="font-mono text-xl font-bold tracking-widest transition-colors hover:opacity-90"
+          ><span class="text-gradient-blue-purple">Agam Studio</span></a
+        >
+        <button
+          type="button"
+          id="nav-toggle"
+          class="relative z-40 text-xl leading-none text-white md:hidden"
+          aria-expanded="false"
+          aria-controls="nav-mobile"
+          aria-label="Open menu"
+        >
+          ☰
+        </button>
+        <div class="hidden items-center space-x-8 md:flex">
+          <a
+            href="./index.html#home"
+            class="group relative text-sm font-medium uppercase tracking-wide text-gray-300 transition-colors hover:text-white"
+            >Home<span
+              class="absolute -bottom-1 left-0 h-[2px] w-0 bg-brand-500 transition-all duration-300 group-hover:w-full"
+            ></span
+          ></a>
+          <a
+            href="./index.html#about"
+            class="group relative text-sm font-medium uppercase tracking-wide text-gray-300 transition-colors hover:text-white"
+            >Skills<span
+              class="absolute -bottom-1 left-0 h-[2px] w-0 bg-brand-500 transition-all duration-300 group-hover:w-full"
+            ></span
+          ></a>
+          <a
+            href="./index.html#projects"
+            class="group relative text-sm font-medium uppercase tracking-wide text-gray-300 transition-colors hover:text-white"
+            >Projects<span
+              class="absolute -bottom-1 left-0 h-[2px] w-0 bg-brand-500 transition-all duration-300 group-hover:w-full"
+            ></span
+          ></a>
+          <a
+            href="./games.html"
+            class="group relative text-sm font-medium uppercase tracking-wide text-white"
+            aria-current="page"
+            >Games<span class="absolute -bottom-1 left-0 h-[2px] w-full bg-brand-500"></span
+          ></a>
+        </div>
+      </div>
+      <div
+        id="nav-mobile"
+        class="fixed inset-x-0 top-20 z-40 hidden flex-col gap-4 border-b border-white/10 bg-bg-main/95 px-6 py-4 backdrop-blur-lg md:hidden"
+        role="dialog"
+        aria-label="Menu"
+      >
+        <a href="./index.html#home" class="text-sm font-medium uppercase tracking-wide text-gray-300 hover:text-white"
+          >Home</a
+        >
+        <a href="./index.html#about" class="text-sm font-medium uppercase tracking-wide text-gray-300 hover:text-white"
+          >Skills</a
+        >
+        <a
+          href="./index.html#projects"
+          class="text-sm font-medium uppercase tracking-wide text-gray-300 hover:text-white"
+          >Projects</a
+        >
+        <a href="./games.html" class="text-sm font-medium uppercase tracking-wide text-white">Games</a>
+      </div>
+    </nav>
+
+    <main class="games-main relative z-10 mx-auto w-full">
+      <div class="games-viewport mx-auto w-full max-w-7xl px-4 py-8 md:px-6">
+      <section id="games-lobby" class="games-lobby w-full">
+        <p class="mx-auto mb-12 max-w-2xl text-center text-lg leading-relaxed text-gray-400">
+          Six tiny games in the browser, no installs. Pick one, read what it does, hit
+          <strong class="text-brand-300">Play</strong>, then use
+          <strong class="text-brand-300">GAMES MENU</strong> to come back here.
+        </p>
+        <div class="games-lobby-grid">
+          <article
+            class="lobby-card group flex h-full flex-col justify-between rounded-3xl border border-brand-500/20 bg-black/20 p-8 shadow-[0_0_40px_rgba(37,99,235,0.08)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[0_0_30px_rgba(37,99,235,0.25)] glass"
+          >
+            <div>
+              <h2 class="mb-4 text-lg font-bold text-white">Tic Tac Toe</h2>
+              <p class="text-sm leading-relaxed text-gray-400">
+                You are X, the computer plays O. Classic 3×3. First line wins.
+              </p>
+            </div>
+            <button type="button" class="btn btn-play" data-open-game="game-ttt">Play</button>
+          </article>
+          <article
+            class="lobby-card group flex h-full flex-col justify-between rounded-3xl border border-brand-500/20 bg-black/20 p-8 shadow-[0_0_40px_rgba(37,99,235,0.08)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[0_0_30px_rgba(37,99,235,0.25)] glass"
+          >
+            <div>
+              <h2 class="mb-4 text-lg font-bold text-white">Snake</h2>
+              <p class="text-sm leading-relaxed text-gray-400">
+                Arrow keys. Eat the squares and grow. Do not hit the walls or yourself.
+              </p>
+            </div>
+            <button type="button" class="btn btn-play" data-open-game="game-snake">Play</button>
+          </article>
+          <article
+            class="lobby-card group flex h-full flex-col justify-between rounded-3xl border border-brand-500/20 bg-black/20 p-8 shadow-[0_0_40px_rgba(37,99,235,0.08)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[0_0_30px_rgba(37,99,235,0.25)] glass"
+          >
+            <div>
+              <h2 class="mb-4 text-lg font-bold text-white">Memory</h2>
+              <p class="text-sm leading-relaxed text-gray-400">
+                Flip two cards at a time and match all 8 emoji pairs.
+              </p>
+            </div>
+            <button type="button" class="btn btn-play" data-open-game="game-memory">Play</button>
+          </article>
+          <article
+            class="lobby-card group flex h-full flex-col justify-between rounded-3xl border border-brand-500/20 bg-black/20 p-8 shadow-[0_0_40px_rgba(37,99,235,0.08)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[0_0_30px_rgba(37,99,235,0.25)] glass"
+          >
+            <div>
+              <h2 class="mb-4 text-lg font-bold text-white">Whack-a-mole</h2>
+              <p class="text-sm leading-relaxed text-gray-400">
+                30 seconds on the clock. Click the hamster when it pops up.
+              </p>
+            </div>
+            <button type="button" class="btn btn-play" data-open-game="game-mole">Play</button>
+          </article>
+          <article
+            class="lobby-card group flex h-full flex-col justify-between rounded-3xl border border-brand-500/20 bg-black/20 p-8 shadow-[0_0_40px_rgba(37,99,235,0.08)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[0_0_30px_rgba(37,99,235,0.25)] glass"
+          >
+            <div>
+              <h2 class="mb-4 text-lg font-bold text-white">Reaction time</h2>
+              <p class="text-sm leading-relaxed text-gray-400">
+                Wait until the pad turns green, then tap as fast as you can. No early clicks.
+              </p>
+            </div>
+            <button type="button" class="btn btn-play" data-open-game="game-reaction">Play</button>
+          </article>
+          <article
+            class="lobby-card group flex h-full flex-col justify-between rounded-3xl border border-brand-500/20 bg-black/20 p-8 shadow-[0_0_40px_rgba(37,99,235,0.08)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[0_0_30px_rgba(37,99,235,0.25)] glass"
+          >
+            <div>
+              <h2 class="mb-4 text-lg font-bold text-white">Rock Paper Scissors</h2>
+              <p class="text-sm leading-relaxed text-gray-400">
+                First to 3 wins vs the CPU. Throws, result animation, and play again.
+              </p>
+            </div>
+            <button type="button" class="btn btn-play" data-open-game="game-rps">Play</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="games-stage" class="games-stage hidden w-full" aria-live="polite">
+        <div class="games-stage-bar mb-6 flex w-full max-w-2xl flex-wrap items-center justify-center gap-4">
+          <button type="button" id="games-back" class="btn btn-back-bar">GAMES MENU</button>
+        </div>
+        <div class="game-stage-shell glass w-full max-w-2xl rounded-3xl border border-brand-500/30 bg-gradient-to-br from-black/50 via-slate-950/80 to-brand-500/10 p-6 shadow-[0_0_80px_rgba(37,99,235,0.18),inset_0_1px_0_rgba(255,255,255,0.06)] md:p-10">
+          <section class="game-panel hidden" id="game-ttt">
+            <div class="game-panel-inner">
+              <h2 class="game-heading">Tic Tac Toe</h2>
+              <p class="game-meta">You are <strong>X</strong>, the computer plays <strong>O</strong>.</p>
+              <p class="ttt-status score-line"></p>
+              <div class="game-play-area">
+                <div class="ttt-grid"></div>
+              </div>
+              <div class="game-actions">
+                <button type="button" class="btn btn-game-primary ttt-reset">New round</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="game-panel hidden" id="game-snake">
+            <div class="game-panel-inner">
+              <h2 class="game-heading">Snake</h2>
+              <p class="game-meta">Arrow keys. Eat the pink squares.</p>
+              <p class="score-line snake-status"></p>
+              <div class="game-surface game-surface--snake">
+                <canvas class="snake-canvas" width="360" height="270" aria-label="Snake game board"></canvas>
+              </div>
+              <div class="game-actions">
+                <button type="button" class="btn btn-game-primary snake-start">Start</button>
+                <button type="button" class="btn btn-game-secondary snake-reset">Reset</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="game-panel hidden" id="game-memory">
+            <div class="game-panel-inner">
+              <h2 class="game-heading">Memory</h2>
+              <p class="game-meta">Match all 8 pairs.</p>
+              <p class="score-line mem-status"></p>
+              <div class="game-play-area">
+                <div class="mem-grid"></div>
+              </div>
+              <div class="game-actions">
+                <button type="button" class="btn btn-game-primary mem-reset">Shuffle</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="game-panel hidden" id="game-mole">
+            <div class="game-panel-inner">
+              <h2 class="game-heading">Whack-a-mole</h2>
+              <p class="game-meta">30 seconds. Click the hamster when it pops up.</p>
+              <p class="score-line mole-score">Score: 0</p>
+              <p class="score-line mole-time">Time: …</p>
+              <div class="game-play-area game-play-area--mole">
+                <div class="mole-grid">
+                  <button type="button" class="mole-hole" aria-label="hole 1"></button>
+                  <button type="button" class="mole-hole" aria-label="hole 2"></button>
+                  <button type="button" class="mole-hole" aria-label="hole 3"></button>
+                  <button type="button" class="mole-hole" aria-label="hole 4"></button>
+                  <button type="button" class="mole-hole" aria-label="hole 5"></button>
+                  <button type="button" class="mole-hole" aria-label="hole 6"></button>
+                  <button type="button" class="mole-hole" aria-label="hole 7"></button>
+                  <button type="button" class="mole-hole" aria-label="hole 8"></button>
+                  <button type="button" class="mole-hole" aria-label="hole 9"></button>
+                </div>
+              </div>
+              <div class="game-actions">
+                <button type="button" class="btn btn-game-primary mole-start">Start round</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="game-panel hidden" id="game-reaction">
+            <div class="game-panel-inner">
+              <h2 class="game-heading">Reaction time</h2>
+              <p class="game-meta">Tap only when the box turns green. Don’t jump early.</p>
+              <p class="score-line reaction-status"></p>
+              <div class="game-surface game-surface--reaction">
+                <div
+                  class="reaction-box neutral"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Reaction test area"
+                >
+                  Tap when the box turns green
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="game-panel hidden" id="game-rps">
+            <div class="game-panel-inner game-panel-inner--rps">
+              <h2 class="game-heading">Rock Paper Scissors</h2>
+              <p class="game-meta">First to 3 wins. Watch the throw animation, then see the result.</p>
+              <div class="rps-scoreboard">
+                <span>You <strong id="rps-you-score">0</strong></span>
+                <span>CPU <strong id="rps-cpu-score">0</strong></span>
+              </div>
+              <div class="rps-arena">
+                <div class="rps-side">
+                  <div class="rps-label">You</div>
+                  <div id="rps-you-display" class="rps-emoji-display">❔</div>
+                </div>
+                <div class="rps-vs">VS</div>
+                <div class="rps-side">
+                  <div class="rps-label">CPU</div>
+                  <div id="rps-cpu-display" class="rps-emoji-display">❔</div>
+                </div>
+              </div>
+              <p id="rps-phase" class="rps-phase-msg"></p>
+              <div class="rps-btns">
+                <button type="button" class="btn rps-choice" data-pick="Rock">🪨 Rock</button>
+                <button type="button" class="btn rps-choice" data-pick="Paper">📄 Paper</button>
+                <button type="button" class="btn rps-choice" data-pick="Scissors">✂️ Scissors</button>
+              </div>
+              <p class="score-line rps-out"></p>
+              <div class="game-actions game-actions--rps-again">
+                <button type="button" class="btn btn-game-primary rps-again hidden">Play again</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <script src="./site/games.js"></script>
+  </body>
+</html>

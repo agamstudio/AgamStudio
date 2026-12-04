@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <link rel="icon" type="image/png" href="./site/agam-studio-logo.png" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Agam Studio</title>
+    <meta name="description" content="Agam Studio: Minecraft plugins, Spigot, and mini browser games." />
+    <meta name="keywords" content="Agam Studio, Minecraft, Spigot, Java, Plugins, Games" />
+    <meta name="author" content="Agam Studio" />
+
+    <meta property="og:title" content="Agam Studio" />
+    <meta property="og:description" content="Minecraft plugins, Spigot development, and mini browser games." />
+    <meta property="og:type" content="website" />
+
+    <link rel="apple-touch-icon" href="./site/agam-studio-logo.png" />
+    <link rel="stylesheet" href="./site/main.css" />
+    <style>
+      .agam-studio-hero-logo {
+        width: 15rem;
+        height: 15rem;
+        max-width: min(90vw, 15rem);
+        max-height: min(90vw, 15rem);
+      }
+      @media (min-width: 768px) {
+        .agam-studio-hero-logo {
+          width: 18rem;
+          height: 18rem;
+          max-width: 18rem;
+          max-height: 18rem;
+        }
+      }
+      #home,
+      #about,
+      #projects {
+        scroll-margin-top: 5.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; color: #e5e7eb; background: #030014; font-family: system-ui, sans-serif">
+        JavaScript is required for this site. Enable it or open
+        <a href="./games.html" style="color: #60a5fa">games.html</a>.
+      </p>
+    </noscript>
+    <!-- Same as games.html: classic scripts work with file://; type="module" often fails there. -->
+    <script src="./site/main.js"></script>
+    <script src="./site/hash-scroll.js"></script>
+  </body>
+</html>
